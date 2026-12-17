@@ -52,7 +52,8 @@ def clean_windows_filename(filename: str, *, is_windows: bool | None = None) -> 
     return filename
 
 
-def local_download_path(filename: str, download_dir: str) -> str:
+def local_download_path(filename: str, download_dir: str, download_suffix: str) -> str:
     """Returns the full download path, including size"""
-    download_path = os.path.join(download_dir, filename)
+    filename2 = filename.split('.')[0] + '-' + download_suffix + '.' + filename.split('.')[1]
+    download_path = os.path.join(download_dir, filename2)
     return download_path
